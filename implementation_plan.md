@@ -1,6 +1,6 @@
 # 🏫 School Management System — Implementation Plan
 
-> **Tech Stack:** React + TypeScript + Tailwind CSS | Node.js + Express | PostgreSQL | JWT + bcrypt | Socket.io
+> **Tech Stack:** Next.js (App Router) + Tailwind CSS | Node.js + Express | Prisma ORM + PostgreSQL | JWT + Socket.io
 
 ---
 
@@ -8,33 +8,29 @@
 
 ```mermaid
 graph TB
-    subgraph Frontend["Frontend (React + TypeScript + Tailwind)"]
+    subgraph Frontend["Next.js App (Client & Server Components)"]
         A[Auth Pages] --> B[Role Router]
         B --> C[Admin Dashboard]
         B --> D[Teacher Portal]
         B --> E[Student Portal]
         B --> F[Parent Portal]
+        G[app/api Routes] --> H[Next.js API Routes (BFF)]
     end
 
     subgraph Backend["Backend (Node.js + Express)"]
-        G[REST API] --> H[Auth Middleware]
-        H --> I[Route Controllers]
-        I --> J[Service Layer]
-        J --> K[Data Access Layer]
-        L[Socket.io Server] --> M[Real-time Events]
+        I[REST API] --> J[Auth Middleware & Rate Limiting]
+        J --> K[Route Controllers]
+        K --> L[Service Layer]
+        L --> M[Prisma Data Access]
+        N[Socket.io Server] --> O[Real-time Events]
     end
 
     subgraph Database["PostgreSQL"]
-        N[(Users & Roles)]
-        O[(Students & Academics)]
-        P[(Courses & Timetable)]
-        Q[(Finances)]
-        R[(Communications)]
+        P[(Data Schema)]
     end
 
     Frontend -->|HTTPS| Backend
-    Frontend -->|WSS| L
-    K --> Database
+    M --> Database
 ```
 
 ---
@@ -445,54 +441,40 @@ CREATE TABLE notifications (
 
 ## Directory Structure (Final)
 
-```
+```text
 school-management-system/
-├── client/                          # React + TypeScript + Tailwind
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── ui/                  # Button, Input, Card, Modal, Table, Badge
-│   │   │   ├── layout/             # Sidebar, Header, MainContent, RoleGuard
-│   │   │   ├── forms/              # FormField, SearchBar, FileUpload
-│   │   │   └── charts/            # BarChart, LineChart, PieChart, KPICard
-│   │   ├── pages/
-│   │   │   ├── auth/               # Login, Register, ForgotPassword
-│   │   │   ├── admin/              # Dashboard, Users, Settings
-│   │   │   ├── students/           # Directory, Profile, Enrollment
-│   │   │   ├── academics/          # Subjects, Gradebook, ReportCards
-│   │   │   ├── teachers/           # Directory, Schedule, GradeEntry
-│   │   │   ├── finance/            # Fees, Payments, Receipts, Expenses
-│   │   │   ├── communication/      # Announcements, Messages
-│   │   │   ├── timetable/          # Schedule, ExamTimetable
-│   │   │   └── parent/             # ChildDashboard, Fees, Messages
-│   │   ├── hooks/                   # useAuth, useStudents, useAttendance, etc.
-│   │   ├── services/               # API client, socket client
-│   │   ├── store/                   # Zustand state management
-│   │   ├── types/                   # TypeScript interfaces
-│   │   ├── utils/                   # Helpers, formatters, validators
-│   │   ├── App.tsx
-│   │   └── main.tsx
+├── client/                          # Next.js App Router (Frontend)
+│   ├── app/                         # Pages, layouts, and API routes
+│   │   ├── (auth)/                  # Login, Register, ForgotPassword
+│   │   ├── (dashboards)/            # Admin, Teacher, Student, Parent
+│   │   ├── globals.css              # Global styles (Tailwind)
+│   │   └── layout.tsx               # Root layout
+│   ├── components/                  # Reusable React components
+│   │   ├── ui/                      # Button, Input, Card, Modal, Table, Badge
+│   │   ├── layout/                  # Sidebar, Header, MainContent, RoleGuard
+│   │   ├── forms/                   # Form inputs & validation wrappers
+│   │   └── charts/                  # Data visualization components
+│   ├── lib/                         # Core utilities, Axios configs
+│   ├── hooks/                       # Custom React hooks (e.g., useAuth)
+│   ├── types/                       # TypeScript definitions
 │   ├── tailwind.config.ts
 │   ├── tsconfig.json
 │   └── package.json
 ├── server/                          # Node.js + Express + TypeScript
 │   ├── src/
 │   │   ├── config/                  # Database, JWT, email, SMS configs
-│   │   ├── middleware/              # auth, rbac, validation, error handler
-│   │   ├── routes/                  # Route definitions
-│   │   ├── controllers/            # Request handlers
-│   │   ├── services/               # Business logic
-│   │   ├── models/                  # Database queries/ORM
-│   │   ├── utils/                   # PDF generator, CSV parser, etc.
-│   │   ├── sockets/                # Socket.io event handlers
-│   │   ├── jobs/                    # Background jobs (emails, backups)
+│   │   ├── middleware/              # auth, rbac, validation, rate limiting
+│   │   ├── routes/                  # Express route definitions
+│   │   ├── controllers/             # Request handlers
+│   │   ├── services/                # Business logic
+│   │   ├── sockets/                 # Socket.io event handlers
 │   │   └── app.ts
 │   ├── prisma/                      # Prisma ORM schema
 │   │   └── schema.prisma
 │   ├── tsconfig.json
 │   └── package.json
-├── docker-compose.yml               # PostgreSQL + Redis + App
-├── .env.example
+├── docker-compose.yml               # PostgreSQL + Redis
+├── package.json                     # Monorepo configs (concurrently)
 └── README.md
 ```
 
@@ -530,16 +512,15 @@ gantt
 
 | Decision | Choice | Rationale |
 |----------|--------|-----------|
-| ORM | Prisma | Type-safe queries, auto migrations, great DX with TypeScript |
-| State Management | Zustand | Lightweight, simple API, no boilerplate |
+| Frontend | Next.js (App Router) | Unified React frontend with improved performance |
+| Backend | Node.js + Express | Retaining complex auth, middleware chains, rate limiting |
+| Database / ORM | Prisma + PostgreSQL | Type-safe queries, maintaining existing DB logic |
+| State Management | Zustand & React Query | Client state and async server state fetching |
 | Forms | React Hook Form + Zod | Performant forms with schema validation |
-| Charts | Recharts | React-native charts, simple API |
-| PDF Generation | @react-pdf/renderer (client) + PDFKit (server) | Report cards & receipts |
-| File Upload | Multer + Cloudinary/S3 | Scalable file storage |
-| Email | Nodemailer + SendGrid | Reliable email delivery |
-| SMS | Hubtel / Arkesel API | Ghana-focused SMS providers |
-| CSS Framework | Tailwind CSS v4 | Utility-first, rapid UI development |
 | Realtime | Socket.io | Bi-directional, event-driven communication |
+| File Upload | Multer + Cloudinary/S3 | Scalable file storage |
+| Charts | Recharts | React-native charts, simple API |
+| CSS Framework | Tailwind CSS v4 | Utility-first, rapid UI development |
 
 ---
 
