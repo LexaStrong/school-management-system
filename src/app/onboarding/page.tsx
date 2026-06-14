@@ -15,7 +15,7 @@ export default function OnboardingPage() {
 
   // Form states
   const [profileData, setProfileData] = useState({
-    phone: user?.phone || '',
+    phone: (user as any)?.phone || '',
     emergencyContact: '',
     department: '',
     officeContact: '',

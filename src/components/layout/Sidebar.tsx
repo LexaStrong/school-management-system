@@ -18,6 +18,7 @@ import {
   UserCircle,
   FileText,
   MessageSquare,
+  ShieldCheck,
   Baby
 } from 'lucide-react';
 

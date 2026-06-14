@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { useForm } from 'react-form-hook';
+import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/axios';
 import { ArrowLeft, Save, User, MapPin, Users, Loader2 } from 'lucide-react';
