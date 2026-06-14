@@ -35,6 +35,45 @@ graph TB
 
 ---
 
+## Design System & UX Strategy 🎨
+
+### Core Aesthetics
+- **Modern Minimal Glassmorphism:** Clean interfaces, soft transparent cards, and subtle blur effects.
+- **Material Design Integration:** Familiar, accessible interaction patterns.
+- **Data-Centric Layout:** Clear focus on stats, charts, and rapid actions.
+- **Responsiveness:** Mobile-first (Students/Parents) and Desktop-optimized (Teachers/Admins).
+
+### Color Palette
+- **Primary (Royal Blue):** `#2563EB` — Trust & Education (Buttons, active states, key actions)
+- **Success (Emerald Green):** `#10B981` — Success & Progress (Attendance, payments, completions)
+- **Warning (Amber/Gold):** `#F59E0B` — Warnings & Attention (Pending assignments, upcoming fees)
+- **Error (Red):** `#EF4444` — Errors & Destructive actions
+
+### Theming Strategy
+| Element | Light Mode | Dark Mode |
+|---------|------------|-----------|
+| Background | `#F8FAFC` | `#020617` |
+| Glass Cards | `#FFFFFF` (w/ soft transparency) | `#0F172A` (w/ soft transparency) |
+| Text Primary | `#0F172A` | `#FFFFFF` |
+| Text Secondary | `#64748B` | `#94A3B8` |
+| Accent | Soft shadows, thin borders | Slight blue glow, translucent cards |
+
+### Typography
+- **Primary Body Font:** `Inter` (Excellent readability, SaaS feel)
+- **Heading Font:** `Poppins` (Bold, structural contrast)
+
+### UX Enhancements
+- **Interactive Walkthroughs:** First-time users get a guided tooltip tour (Navigation, Stats, Notifications) instead of a long tutorial.
+- **Beautiful Empty States:** Empty data views (e.g., No Assignments, No Payments Due) must use distinct icons, friendly messages, and clear CTAs (like Refresh).
+
+### Authentication Requirements
+- Email login & Student/Staff ID login
+- Password recovery
+- Remember me functionality
+- Secure session management
+
+---
+
 ## Phase 1: Foundation & Authentication ⚡
 **Priority: CRITICAL | Timeline: Week 1-2**
 
@@ -436,6 +475,79 @@ CREATE TABLE notifications (
 | 4 | Financial reports | Revenue, expenses, defaulters, projections |
 | 5 | Teacher performance | Class averages, attendance marking consistency |
 | 6 | Data export | Excel/PDF export for all reports |
+
+---
+
+## Portals & Modules Breakdown 👥
+
+### Section 1: Student Portal Team
+**Purpose:** A mobile-first portal allowing students to manage their academic life from one dashboard.
+**Dashboard:** Displays student profile summary, attendance percentage, upcoming classes, latest results, notifications, and pending fees.
+**Features:**
+- Profile management
+- Academic records and transcripts
+- Timetable and class schedules
+- Assignment viewing and submission
+- Course materials and resources
+- Examination results
+- Attendance tracking
+- Fee payment history and payment gateway integration
+- Digital certificates and documents
+- Announcements and notifications
+**Suggested Enhancements:** Dark/light mode, downloadable documents, calendar synchronization, and offline viewing of important records.
+
+### Section 2: Teacher Portal Team
+**Purpose:** A professional workspace where teachers manage classes, students, assessments, and communication.
+**Dashboard:** Shows today's classes, pending grading tasks, student statistics, and recent activities.
+**Features:**
+- Class management
+- Student list management
+- Attendance marking
+- Lesson planning
+- Assignment creation and review
+- Grade submission
+- Student performance analytics
+- Messaging and communication with parents
+**Suggested Enhancements:** Analytics charts, automated report generation, exam result calculations, and resource sharing.
+
+### Section 3: Parent Portal Team
+**Purpose:** A simple mobile-focused application giving parents visibility into their child's education.
+**Dashboard:** Provides child summaries including attendance, grades, fees, and school updates.
+**Features:**
+- Child progress tracking
+- Attendance reports
+- Examination results viewing
+- Fee payments including Mobile Money integration
+- Messaging teachers and school administration
+- Notifications and announcements
+**Suggested Enhancements:** Multiple child accounts, payment receipts, and emergency school alerts.
+
+### Section 4: Administrator Dashboard Team
+**Purpose:** The central command system responsible for managing the entire school ecosystem.
+**Dashboard:** Displays total students, teachers, parents, financial summaries, attendance statistics, and system activities.
+**Features:**
+- Student, teacher, and parent user management
+- Role-based permissions
+- School configuration and settings
+- System analytics and reports
+- Audit logs tracking all major activities
+- Applicant tracking and admission management
+- Class and academic year management
+**Suggested Enhancements:** Data export, backup management, security monitoring, and advanced analytics.
+
+### Section 5: Landing Page & Admissions Team
+**Purpose:** The public-facing website for schools, students, and prospective applicants.
+**Main Pages:**
+- Home page with school information and achievements
+- About section
+- Academic programmes
+- News and events
+- Contact information
+**Admissions System:**
+- Online application forms
+- Applicant document upload
+- Application tracking status
+- Acceptance notifications
 
 ---
 

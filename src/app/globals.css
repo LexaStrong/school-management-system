@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark, .dark *));
 
-@theme inline {
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary Colors */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb; /* Royal Blue (Requested) */
+  --color-primary-700: #1d4ed8;
+
+  /* Semantic Colors */
+  --color-emerald-500: #10B981; /* Success */
+  --color-amber-500: #F59E0B; /* Warning */
+  --color-red-500: #EF4444; /* Error */
+
+  /* Surface Colors */
+  --color-surface-50: var(--surface-50);
+  --color-surface-100: var(--surface-100);
+  --color-surface-200: var(--surface-200);
+  --color-surface-300: var(--surface-300);
+  --color-surface-400: var(--surface-400);
+  --color-surface-500: var(--surface-500);
+  --color-surface-600: var(--surface-600);
+  --color-surface-700: var(--surface-700);
+  --color-surface-800: var(--surface-800);
+  --color-surface-900: var(--surface-900);
+  --color-surface-950: var(--surface-950);
+
+  /* Theme mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-sidebar-border: var(--sidebar-border);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-fade-in: fadeIn 0.4s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(15px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
   }
 }
 
+:root {
+  /* Light mode tokens - Sleek & vibrant */
+  --background: #F1F5F9; /* Slightly deeper than white to make glass pop */
+  --foreground: #0F172A; /* Text Primary */
+  
+  --surface-50: #f8fafc;
+  --surface-100: #f1f5f9;
+  --surface-200: #e2e8f0;
+  --surface-300: #cbd5e1;
+  --surface-400: #94a3b8;
+  --surface-500: #64748B; /* Text Secondary */
+  --surface-600: #475569;
+  --surface-700: #334155;
+  --surface-800: #1e293b;
+  --surface-900: #0f172a;
+  --surface-950: #020617;
+
+  /* Glass Cards */
+  --card-bg: rgba(255, 255, 255, 0.85); /* Brighter base */
+  --card-border: rgba(255, 255, 255, 1); /* Solid white border edge */
+  
+  --sidebar-bg: rgba(255, 255, 255, 0.85);
+  --sidebar-border: rgba(226, 232, 240, 0.8);
+
+  /* Gradients for text or backgrounds */
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 100%);
+}
+
+.dark {
+  /* Dark mode tokens - Deep & glassmorphic */
+  --background: #020617;
+  --foreground: #FFFFFF; /* Text Primary */
+  
+  --surface-50: #f8fafc;
+  --surface-100: #f1f5f9;
+  --surface-200: #e2e8f0;
+  --surface-300: #cbd5e1;
+  --surface-400: #94a3b8;
+  --surface-500: #64748B;
+  --surface-600: #475569;
+  --surface-700: #334155;
+  --surface-800: #1e293b;
+  --surface-900: #0f172a;
+  --surface-950: #020617;
+
+  /* Glass Cards */
+  --card-bg: rgba(15, 23, 42, 0.6); /* Base: #0F172A */
+  --card-border: rgba(255, 255, 255, 0.08);
+
+  --sidebar-bg: rgba(2, 6, 23, 0.75);
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+
+  --gradient-primary: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(15,23,42,0.2) 100%);
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Optional: a subtle ambient gradient background for glassmorphism */
+  background-image: radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
+                    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.04) 0%, transparent 40%);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Glassmorphism Classes */
+@utility glass {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+}
+
+@utility glass-panel {
+  @apply glass rounded-2xl transition-all duration-300;
+}
+
+@utility glass-panel-hover {
+  @apply hover:shadow-lg hover:-translate-y-1 hover:border-primary-600/30 dark:hover:border-primary-600/50 hover:shadow-primary-600/5;
+}
+
+@utility bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

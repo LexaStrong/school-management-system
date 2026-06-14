@@ -1,0 +1,36 @@
+/home/demiurge/Desktop/Projects 101.2/school management system/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:336
+        throw new PrismaClientInitializationError(
+              ^
+
+PrismaClientInitializationError: `PrismaClient` needs to be constructed with a non-empty, valid `PrismaClientOptions`:
+
+```
+new PrismaClient({
+  ...
+})
+```
+
+or
+
+```
+constructor() {
+  super({ ... });
+}
+```
+          
+    at new t (/home/demiurge/Desktop/Projects 101.2/school management system/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:336:15)
+    at bcrypt (/home/demiurge/Desktop/Projects 101.2/school management system/prisma/seed.ts:4:16)
+    at Object.<anonymous> (/home/demiurge/Desktop/Projects 101.2/school management system/prisma/seed.ts:93:38)
+    at Module._compile (node:internal/modules/cjs/loader:1705:14)
+    at Object.transformer (/home/demiurge/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-BOkp8V6j.cjs:9:3176)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Module._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at cjsLoader (node:internal/modules/esm/translators:309:5) {
+  clientVersion: '7.8.0',
+  errorCode: undefined,
+  retryable: undefined
+}
+
+Node.js v22.22.2
